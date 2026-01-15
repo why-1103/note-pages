@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hash路由</title>
+  </head>
+  <body>
+    <div class="app"></div>
+    <a href="#/home">首页</a>
+    <a href="#/about">关于</a>
+  </body>
+  <script>
+    const routes = {
+      '/home': '<h1>首页</h1>',
+      '/about': '<h1>关于</h1>',
+    };
+
+    function router() {
+      const hash = location.hash || '#/home';
+      const route = hash.slice(1);
+      const app = document.querySelector('.app');
+      app.innerHTML = routes[route] || '<h1>404 Not Found</h1>';
+    }
+
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', router);
+  </script>
+</html>

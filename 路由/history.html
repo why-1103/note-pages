@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>history路由</title>
+  </head>
+  <body>
+    <div class="app"></div>
+    <a href="/home" data-link>首页</a>
+    <a href="/about" data-link>关于</a>
+  </body>
+  <script>
+    const routes = {
+      '/home': '<h1>首页</h1>',
+      '/about': '<h1>关于</h1>',
+    };
+
+    function router() {
+      const hash = location.pathname || '/home';
+      const route = hash.slice(1);
+      const app = document.querySelector('.app');
+      app.innerHTML = routes[route] || '<h1>404 Not Found</h1>';
+    }
+
+    function navigateTo(url) {
+      history.pushState(null, null, url);
+      router();
+    }
+
+    window.addEventListener('popstate', router);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.body.addEventListener('click', (e) => {
+        if (e.target.matches('[data-link]')) {
+          e.preventDefault();
+          navigateTo(e.target.href);
+        }
+      });
+      router();
+    });
+  </script>
+</html>
+git add README.md git commit -m "first commit" git branch -M master git remote
+add origin https://github.com/why-1103/note-pages.git git push -u origin master
+echo “# note-pages” >> README.md git init git add README.md git commit -m “first
+commit” git branch -M master git remote add origin
+https://github.com/why-1103/note-pages.git git push -u origin master
